@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Buxheti Mujor</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h2 { color: #333; }
+    input, button { margin: 5px 0; padding: 8px; font-size: 14px; }
+    button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background: #45a049; }
+    table { border-collapse: collapse; margin-top: 15px; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background: #eee; }
+  </style>
+</head>
+<body>
+  <h2>Llogaritësi i Shpenzimeve Ditore</h2>
+  
+  <label>Buxheti mujor (lekë):</label><br>
+  <input type="number" id="monthlyBudget" value="30000"><br>
+  
+  <label>Numri i ditëve në muaj:</label><br>
+  <input type="number" id="daysInMonth" value="31"><br>
+  
+  <button onclick="setBudget()">Vendos buxhetin</button>
+  
+  <h3 id="remainingBudget"></h3>
+  
+  <label>Shpenzim i ditës:</label><br>
+  <input type="number" id="spendAmount"><br>
+  <button onclick="spend()">Shto shpenzim</button>
+  
+  <table id="budgetTable"></table>
+
+<script>
+  let monthlyBudget = 0;
+  let remainingBudget = 0;
+  let daysInMonth = 0;
+  let currentDay = 1;
+
+  function setBudget() {
+    monthlyBudget = parseInt(document.getElementById("monthlyBudget").value);
+    daysInMonth = parseInt(document.getElementById("daysInMonth").value);
+    remainingBudget = monthlyBudget;
+    currentDay = 1;
+    updateTable();
+  }
+
+  function spend() {
+    let amount = parseInt(document.getElementById("spendAmount").value);
+    if (!isNaN(amount)) {
+      remainingBudget -= amount;
+      currentDay++;
+      updateTable();
+    }
+  }
+
+  function updateTable() {
+    let table = document.getElementById("budgetTable");
+    table.innerHTML = "";
+    
+    let header = table.insertRow();
+    header.insertCell().innerText = "Dita";
+    header.insertCell().innerText = "Buxheti i ditës";
+    
+    let daysLeft = daysInMonth - currentDay + 1;
+    let dailyBudget = daysLeft > 0 ? Math.floor(remainingBudget / daysLeft) : 0;
+    
+    for (let d = currentDay; d <= daysInMonth; d++) {
+      let row = table.insertRow();
+      row.insertCell().innerText = d;
+      row.insertCell().innerText = dailyBudget + " lekë";
+    }
+    
+    document.getElementById("remainingBudget").innerText = 
+      "Buxheti i mbetur: " + remainingBudget + " lekë";
+  }
+</script>
+</body>
+</html>
